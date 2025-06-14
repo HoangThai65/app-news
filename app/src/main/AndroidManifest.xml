@@ -41,7 +41,7 @@
         </activity>
 
         <activity
-            android:name=".DetailActivity"
+            android:name=".DetailsActivity"
             android:exported="false" />
 
     </application>
