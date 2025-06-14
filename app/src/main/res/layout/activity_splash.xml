@@ -29,7 +29,6 @@
             android:layout_height="20dp"
             android:layout_margin="20dp"
             android:indeterminateTint="@color/white"/>
-
     </LinearLayout>
 
 </RelativeLayout>
