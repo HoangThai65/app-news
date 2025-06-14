@@ -5,7 +5,7 @@
     android:id="@+id/detailsLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DetailsActivity">
+    tools:context=".DetailActivity">
 
     <!-- WebView hiển thị nội dung bài viết -->
     <WebView
@@ -20,6 +20,19 @@
         android:overScrollMode="ifContentScrolls"
         android:scrollbars="vertical" />
 
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginBottom="120dp"
+        android:backgroundTint="#9C27B0"
+        android:background="@android:color/holo_purple"
+        android:src="@android:drawable/ic_media_previous"
+        android:contentDescription="Back"
+
+        app:layout_constraintBottom_toBottomOf="parent"
+
+        app:layout_constraintEnd_toEndOf="parent" />
     <!-- Nhóm nút bên dưới -->
     <LinearLayout
         android:id="@+id/bottomButtonLayout"
@@ -64,7 +77,6 @@
             android:drawableTop="@android:drawable/ic_menu_share"
             android:padding="6dp"
             android:textAllCaps="false" />
-
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
