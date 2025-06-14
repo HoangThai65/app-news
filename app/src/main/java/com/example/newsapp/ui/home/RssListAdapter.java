@@ -17,8 +17,8 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
         void onItemClick(RssItem item);
     }
 
-    private final List<RssItem> rssItems;
-    private final OnItemClickListener listener;
+    private List<RssItem> rssItems;
+    private  OnItemClickListener listener;
 
     public RssListAdapter(List<RssItem> items, OnItemClickListener listener) {
         this.rssItems = items;
@@ -57,5 +57,11 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
             title = itemView.findViewById(R.id.tvTitle);
             imageView = itemView.findViewById(R.id.imgThumb);
         }
+    }
+    // Thêm method này để cập nhật dữ liệu
+    public void updateItems(List<RssItem> newItems) {
+        this.rssItems.clear();
+        this.rssItems.addAll(newItems);
+        notifyDataSetChanged();
     }
 }
