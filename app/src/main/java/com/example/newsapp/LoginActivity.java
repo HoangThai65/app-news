@@ -2,6 +2,8 @@ package com.example.newsapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -13,6 +15,9 @@ import com.google.firebase.auth.FirebaseAuth;
 
 public class LoginActivity extends AppCompatActivity {
     private TextInputEditText etEmail, etPassword;
+    private MaterialButton btnLogin;
+    private TextView tvSignUp;
+
     private FirebaseAuth auth;
 
     @Override
@@ -20,34 +25,61 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        // Firebase Auth
         auth = FirebaseAuth.getInstance();
-        etEmail = findViewById(R.id.email);
-        etPassword = findViewById(R.id.password);
-        MaterialButton btnLogin = findViewById(R.id.btnLogin);
-        TextView tvSignUp = findViewById(R.id.tvSignUp);
 
+        // Views
+        etEmail    = findViewById(R.id.email);
+        etPassword = findViewById(R.id.password);
+        btnLogin   = findViewById(R.id.btnLogin);
+        tvSignUp   = findViewById(R.id.tvSignUp);
+
+
+        // Click Đăng nhập
         btnLogin.setOnClickListener(v -> login());
-        tvSignUp.setOnClickListener(v -> {
-            startActivity(new Intent(this, RegisterActivity.class));
-        });
+
+        // Click Đăng ký
+        tvSignUp.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class))
+        );
     }
 
     private void login() {
         String email = etEmail.getText().toString().trim();
-        String pass = etPassword.getText().toString().trim();
+        String pass  = etPassword.getText().toString().trim();
 
-        if (email.isEmpty() || pass.isEmpty()) {
-            Toast.makeText(this, "Vui lòng nhập đủ thông tin", Toast.LENGTH_SHORT).show();
-            return;
+        // Validate
+        boolean valid = true;
+        if (email.isEmpty()) {
+            etEmail.setError("Không được để trống email");
+            valid = false;
         }
+        if (pass.isEmpty()) {
+            etPassword.setError("Không được để trống mật khẩu");
+            valid = false;
+        }
+        if (!valid) return;
 
+        // Show ProgressBar
+
+        btnLogin.setEnabled(false);
+
+        // Firebase login
         auth.signInWithEmailAndPassword(email, pass)
                 .addOnCompleteListener(task -> {
+                    // Hide ProgressBar
+
+                    btnLogin.setEnabled(true);
+
                     if (task.isSuccessful()) {
+                        Toast.makeText(this, "Đăng nhập thành công", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(this, MainActivity.class));
                         finish();
                     } else {
-                        Toast.makeText(this, "Đăng nhập thất bại", Toast.LENGTH_SHORT).show();
+                        String error = task.getException() != null
+                                ? task.getException().getMessage()
+                                : "Đăng nhập thất bại";
+                        Toast.makeText(this, error, Toast.LENGTH_LONG).show();
                     }
                 });
     }
