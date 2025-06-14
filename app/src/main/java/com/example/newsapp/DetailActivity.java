@@ -1,5 +1,4 @@
 package com.example.newsapp;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.webkit.WebView;
@@ -8,7 +7,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class DetailsActivity extends AppCompatActivity {
+public class DetailActivity extends AppCompatActivity {
     WebView webView;
 
     @Override
@@ -20,7 +19,7 @@ public class DetailsActivity extends AppCompatActivity {
 
         // Lấy dữ liệu từ Intent
         Intent intent = getIntent();
-        String link = intent.getStringExtra("linkTinTuc");
+        String link = intent.getStringExtra("url");
 
         if (link != null && !link.isEmpty()) {
             // Bật JavaScript nếu cần (nhiều trang báo cần)
@@ -34,16 +33,6 @@ public class DetailsActivity extends AppCompatActivity {
         } else {
             Toast.makeText(this, "Link không hợp lệ", Toast.LENGTH_SHORT).show();
             finish(); // Thoát activity nếu không có link
-        }
-    }
-
-    // Bắt nút quay lại trong WebView (nếu có thể)
-    @Override
-    public void onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
         }
     }
 }

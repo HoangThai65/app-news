@@ -1,106 +1,99 @@
 package com.example.newsapp.ui.home;
 
-import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
+import android.content.Intent;
+import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-
-
-import com.example.newsapp.DetailsActivity;
-import com.example.newsapp.XMLDOMParser;
-import com.example.newsapp.databinding.FragmentHomeBinding;
-
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import org.w3c.dom.NodeList;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.MalformedURLException;
+import com.example.newsapp.DetailActivity;
+import com.example.newsapp.R;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserFactory;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 
-public class HomeFragment extends Fragment {
+public class HomeFragment extends Fragment implements RssListAdapter.OnItemClickListener {
 
-    private FragmentHomeBinding binding;
-    private ArrayList<String> arrayTitle;
-    private ArrayList<String> arrayLink;
-    private ArrayAdapter<String> adapter;
+    private RecyclerView recyclerView;
+    private RssListAdapter adapter;
+    private final String RSS_URL = "https://vnexpress.net/rss/giai-tri.rss";
 
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container, Bundle savedInstanceState) {
-
-        binding = FragmentHomeBinding.inflate(inflater, container, false);
-        View view = binding.getRoot();
-
-        arrayTitle = new ArrayList<>();
-        arrayLink = new ArrayList<>();
-        adapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1, arrayTitle);
-        binding.lvTieuDe.setAdapter(adapter);
-
-        new ReadRSS().execute("https://vnexpress.net/rss/giai-tri.rss");
-
-        binding.lvTieuDe.setOnItemClickListener((AdapterView<?> parent, View v, int position, long id) -> {
-            Intent intent = new Intent(requireContext(), DetailsActivity.class);
-            intent.putExtra("linkTinTuc", arrayLink.get(position));
-            startActivity(intent);
-        });
-
-        return view;
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View root = inflater.inflate(R.layout.fragment_home, container, false);
+        recyclerView = root.findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        new FetchFeedTask().execute(RSS_URL);
+        return root;
     }
 
     @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
+    public void onItemClick(RssItem item) {
+        Intent intent = new Intent(getContext(),  DetailActivity.class);
+        intent.putExtra("url", item.getLink());
+        startActivity(intent);
     }
 
-    private class ReadRSS extends AsyncTask<String, Void, String> {
+    private class FetchFeedTask extends AsyncTask<String, Void, ArrayList<RssItem>> {
         @Override
-        protected String doInBackground(String... strings) {
-            StringBuilder content = new StringBuilder();
+        protected ArrayList<RssItem> doInBackground(String... strings) {
+            ArrayList<RssItem> items = new ArrayList<>();
             try {
                 URL url = new URL(strings[0]);
-                InputStreamReader inputStreamReader = new InputStreamReader(url.openConnection().getInputStream());
-                BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
-                String line;
-                while ((line = bufferedReader.readLine()) != null) {
-                    content.append(line);
+                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                InputStream inputStream = connection.getInputStream();
+                XmlPullParserFactory factory = XmlPullParserFactory.newInstance();
+                XmlPullParser parser = factory.newPullParser();
+                parser.setInput(inputStream, null);
+
+                boolean insideItem = false;
+                String title = null, link = null, imageUrl = null;
+
+                int eventType = parser.getEventType();
+                while (eventType != XmlPullParser.END_DOCUMENT) {
+                    String tagName = parser.getName();
+                    if (eventType == XmlPullParser.START_TAG) {
+                        if (tagName.equalsIgnoreCase("item")) insideItem = true;
+                        else if (insideItem) {
+                            if (tagName.equalsIgnoreCase("title")) title = parser.nextText();
+                            else if (tagName.equalsIgnoreCase("link")) link = parser.nextText();
+                            else if (tagName.equalsIgnoreCase("description")) {
+                                String desc = parser.nextText();
+                                int imgStart = desc.indexOf("src=\"");
+                                if (imgStart != -1) {
+                                    imgStart += 5;
+                                    int imgEnd = desc.indexOf("\"", imgStart);
+                                    imageUrl = desc.substring(imgStart, imgEnd);
+                                }
+                            }
+                        }
+                    } else if (eventType == XmlPullParser.END_TAG && tagName.equalsIgnoreCase("item")) {
+                        items.add(new RssItem(title, link, imageUrl));
+                        insideItem = false;
+                    }
+                    eventType = parser.next();
                 }
-                bufferedReader.close();
-            } catch (MalformedURLException e) {
-                e.printStackTrace();
-            } catch (IOException e) {
+            } catch (Exception e) {
                 e.printStackTrace();
             }
-            return content.toString();
+            return items;
         }
 
         @Override
-        protected void onPostExecute(String s) {
-            super.onPostExecute(s);
-            XMLDOMParser parser = new XMLDOMParser();
-            Document document = parser.getDocument(s);
-            NodeList nodeList = document.getElementsByTagName("item");
-
-            for (int i = 0; i < nodeList.getLength(); i++) {
-                Element element = (Element) nodeList.item(i);
-                String title = parser.getValue(element, "title");
-                String link = parser.getValue(element, "link");
-
-                arrayTitle.add(title);
-                arrayLink.add(link);
+        protected void onPostExecute(ArrayList<RssItem> items) {
+            if (items.isEmpty()) {
+                Toast.makeText(getContext(), "Không tải được dữ liệu", Toast.LENGTH_SHORT).show();
+            } else {
+                adapter = new RssListAdapter(items, HomeFragment.this);
+                recyclerView.setAdapter(adapter);
             }
-            adapter.notifyDataSetChanged();
         }
     }
 }
