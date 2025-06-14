@@ -85,7 +85,7 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
             }
             return items;
         }
-        //aa
+
         @Override
         protected void onPostExecute(ArrayList<RssItem> items) {
             if (items.isEmpty()) {
