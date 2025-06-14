@@ -9,9 +9,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.example.newsapp" />
-                  <option name="mobileSdkAppId" value="1:836043293857:android:df55bc0f6db9d1e9fb9ce0" />
-                  <option name="projectId" value="docbaoapp1" />
-                  <option name="projectNumber" value="836043293857" />
+                  <option name="mobileSdkAppId" value="1:200689247426:android:6844d06510ae59dde4075b" />
+                  <option name="projectId" value="docbao-1286b" />
+                  <option name="projectNumber" value="200689247426" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
