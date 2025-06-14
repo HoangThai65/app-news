@@ -1,38 +1,136 @@
 package com.example.newsapp;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
+import org.json.JSONObject;
+
 public class DetailActivity extends AppCompatActivity {
-    WebView webView;
+
+    private WebView webView;
+    private Button btnSave, btnDownload, btnShare;
+    private String link;
+
+    private FirebaseAuth mAuth;
+    private DatabaseReference userRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_details);
 
+        // Ánh xạ View
         webView = findViewById(R.id.webtintuc);
+        btnSave = findViewById(R.id.btnSave);
+        btnDownload = findViewById(R.id.btnDownload);
+        btnShare = findViewById(R.id.btnShare);
 
-        // Lấy dữ liệu từ Intent
+        // Firebase
+        mAuth = FirebaseAuth.getInstance();
+        if (mAuth.getCurrentUser() == null) {
+            Toast.makeText(this, "Bạn chưa đăng nhập!", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+        userRef = FirebaseDatabase.getInstance().getReference("users").child(mAuth.getUid());
+
+        // Lấy link từ intent
         Intent intent = getIntent();
-        String link = intent.getStringExtra("url");
+        link = intent.getStringExtra("url");
+        if (link == null || link.isEmpty()) {
+            Toast.makeText(this, "Link không hợp lệ!", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
-        if (link != null && !link.isEmpty()) {
-            // Bật JavaScript nếu cần (nhiều trang báo cần)
-            webView.getSettings().setJavaScriptEnabled(true);
+        // Load web
+        webView.getSettings().setJavaScriptEnabled(true);
+        webView.setWebViewClient(new WebViewClient());
+        webView.loadUrl(link);
 
-            // Giữ người dùng trong ứng dụng khi bấm link trong trang
-            webView.setWebViewClient(new WebViewClient());
+        // Nút Lưu bài viết
+        btnSave.setOnClickListener(v -> {
+            webView.evaluateJavascript(
+                    "(function() { return document.title; })();",
+                    value -> {
+                        String title = value != null ? value.replaceAll("^\"|\"$", "") : "Bài viết";
+                        String key = userRef.child("savedArticles").push().getKey();
+                        if (key != null) {
+                            SavedArticle article = new SavedArticle(title, link, key);
+                            userRef.child("savedArticles").child(key).setValue(article)
+                                    .addOnSuccessListener(unused ->
+                                            Toast.makeText(this, "Đã lưu bài viết!", Toast.LENGTH_SHORT).show())
+                                    .addOnFailureListener(e ->
+                                            Toast.makeText(this, "Lỗi khi lưu bài viết!", Toast.LENGTH_SHORT).show());
+                        }
+                    }
+            );
+        });
 
-            // Load URL
-            webView.loadUrl(link);
+        btnDownload.setOnClickListener(v -> {
+            webView.evaluateJavascript(
+                    "(function() { return JSON.stringify({title: document.title, content: document.documentElement.outerHTML}); })();",
+                    raw -> {
+                        try {
+                            // Xử lý JSON string bị escape
+                            String jsonString = raw.replaceAll("^\"|\"$", "")
+                                    .replace("\\\\", "\\")
+                                    .replace("\\\"", "\"");
+
+                            JSONObject json = new JSONObject(jsonString);
+                            String htmlTitle = json.getString("title");
+                            String htmlContent = json.getString("content");
+
+                            // Nếu userRef chưa gán, gán lại
+                            if (userRef == null) {
+                                FirebaseAuth mAuth = FirebaseAuth.getInstance();
+                                userRef = FirebaseDatabase.getInstance().getReference("users").child(mAuth.getUid());
+                            }
+
+                            String key = userRef.child("offlineArticles").push().getKey();
+                            if (key != null) {
+                                OfflineArticle article = new OfflineArticle(htmlTitle, htmlContent, key);
+                                userRef.child("offlineArticles").child(key).setValue(article)
+                                        .addOnSuccessListener(unused ->
+                                                Toast.makeText(this, "Đã tải offline!", Toast.LENGTH_SHORT).show())
+                                        .addOnFailureListener(e ->
+                                                Toast.makeText(this, "Tải offline thất bại: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                            } else {
+                                Toast.makeText(this, "Lỗi tạo key!", Toast.LENGTH_SHORT).show();
+                            }
+                        } catch (Exception e) {
+                            Toast.makeText(this, "Lỗi xử lý HTML: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        }
+                    }
+            );
+        });
+
+
+        // Nút chia sẻ
+        btnShare.setOnClickListener(v -> {
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_TEXT, link);
+            startActivity(Intent.createChooser(shareIntent, "Chia sẻ bài viết qua"));
+        });
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView.canGoBack()) {
+            webView.goBack();
         } else {
-            Toast.makeText(this, "Link không hợp lệ", Toast.LENGTH_SHORT).show();
-            finish(); // Thoát activity nếu không có link
+            super.onBackPressed();
         }
     }
 }

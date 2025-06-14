@@ -12,10 +12,24 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/purple_500"
-        android:title="Bài viết đã lưu"
-        android:titleTextColor="@android:color/white"
+        app:title="Bài viết đã lưu"
         app:titleCentered="true"
-        app:navigationIcon="@drawable/ic_arrow_back" />
+        app:titleTextAppearance="@style/TitleTextLarge"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:menu="@menu/menu_saved_toolbar"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar" />
+
+    <!-- Tiêu đề phụ -->
+    <TextView
+        android:id="@+id/textSubTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Danh sách các bài viết bạn đã lưu để đọc lại sau"
+        android:textSize="16sp"
+        android:textColor="@android:color/darker_gray"
+        android:gravity="center_horizontal"
+        android:padding="12dp"
+        android:textStyle="italic" />
 
     <!-- Thông báo nếu không có dữ liệu -->
     <TextView
@@ -25,8 +39,9 @@
         android:text="Không có bài viết nào được lưu"
         android:textSize="16sp"
         android:textAlignment="center"
+        android:gravity="center"
         android:visibility="gone"
-        android:padding="20dp"
+        android:padding="24dp"
         android:textColor="@android:color/darker_gray" />
 
     <!-- Danh sách bài viết -->
@@ -35,6 +50,9 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="12dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="12dp"
         android:clipToPadding="false" />
+
 </LinearLayout>

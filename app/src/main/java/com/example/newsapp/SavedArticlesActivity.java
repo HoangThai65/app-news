@@ -1,7 +1,6 @@
 package com.example.newsapp;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -39,8 +38,10 @@ public class SavedArticlesActivity extends AppCompatActivity {
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         adapter = new SavedArticleAdapter(savedArticles, uid);
         recyclerView.setAdapter(adapter);
+
         MaterialToolbar toolbar = findViewById(R.id.topAppBar);
         toolbar.setNavigationOnClickListener(v -> finish());
+
         loadSavedArticles();
     }
 
@@ -65,7 +66,6 @@ public class SavedArticlesActivity extends AppCompatActivity {
                     }
                 }
 
-// ✅ Hiển thị hoặc ẩn dòng "Không có bài viết nào"
                 if (savedArticles.isEmpty()) {
                     textNoSaved.setVisibility(View.VISIBLE);
                 } else {
@@ -81,5 +81,4 @@ public class SavedArticlesActivity extends AppCompatActivity {
             }
         });
     }
-
 }

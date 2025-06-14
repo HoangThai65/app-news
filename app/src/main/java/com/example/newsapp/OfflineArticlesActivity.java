@@ -46,11 +46,18 @@ public class OfflineArticlesActivity extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 articleList.clear();
                 for (DataSnapshot child : snapshot.getChildren()) {
-                    String key = child.getKey();
-                    String title = child.child("key").getValue(String.class);
-                    String content = child.child("content").getValue(String.class);
-                    if (title != null && content != null) {
-                        articleList.add(new OfflineArticle(key, title, content));
+                    try {
+                        String key = child.child("key").getValue(String.class);
+                        String title = child.child("title").getValue(String.class);
+                        String htmlContent = child.child("htmlContent").getValue(String.class);
+
+                        if (title != null && htmlContent != null && key != null) {
+                            articleList.add(new OfflineArticle(title, htmlContent, key));
+                        } else {
+                            android.util.Log.e("LoadArticle", "Dữ liệu thiếu: " + child.getKey());
+                        }
+                    } catch (Exception e) {
+                        android.util.Log.e("LoadArticle", "Lỗi phân tích bài viết: ", e);
                     }
                 }
                 adapter.notifyDataSetChanged();
@@ -58,7 +65,9 @@ public class OfflineArticlesActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {}
+            public void onCancelled(@NonNull DatabaseError error) {
+                android.util.Log.e("Firebase", "Lỗi khi tải offlineArticles: " + error.getMessage());
+            }
         });
     }
 }

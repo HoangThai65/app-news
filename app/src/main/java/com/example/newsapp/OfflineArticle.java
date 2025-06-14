@@ -1,24 +1,17 @@
 package com.example.newsapp;
 
 public class OfflineArticle {
-    private String key;
     private String title;
-    private String content;
+    private String htmlContent;
+    private String key;
 
     public OfflineArticle() {
+        // Firebase cần constructor rỗng
     }
 
-    public OfflineArticle(String key, String title, String content) {
-        this.key = key;
+    public OfflineArticle(String title, String htmlContent, String key) {
         this.title = title;
-        this.content = content;
-    }
-
-    public String getKey() {
-        return key;
-    }
-
-    public void setKey(String key) {
+        this.htmlContent = htmlContent;
         this.key = key;
     }
 
@@ -26,15 +19,23 @@ public class OfflineArticle {
         return title;
     }
 
+    public String getHtmlContent() {
+        return htmlContent;
+    }
+
+    public String getKey() {
+        return key;
+    }
+
     public void setTitle(String title) {
         this.title = title;
     }
 
-    public String getContent() {
-        return content;
+    public void setHtmlContent(String htmlContent) {
+        this.htmlContent = htmlContent;
     }
 
-    public void setContent(String content) {
-        this.content = content;
+    public void setKey(String key) {
+        this.key = key;
     }
 }

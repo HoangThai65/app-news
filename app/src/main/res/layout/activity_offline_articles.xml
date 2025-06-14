@@ -1,22 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:background="@android:color/white"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Thanh tiêu đề đẹp hơn -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBarOffline"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/purple_500"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
+        app:title="Bài viết "
+        app:titleCentered="true"
+        app:titleTextAppearance="@style/TitleTextLarge"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:menu="@menu/menu_offline_toolbar" />
+
+    <!-- Tiêu đề phụ -->
+    <TextView
+        android:id="@+id/textSubTitleOffline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Danh sách bài viết đã lưu để đọc khi không có mạng"
+        android:textSize="15sp"
+        android:textStyle="italic"
+        android:textColor="@android:color/darker_gray"
+        android:gravity="center_horizontal"
+        android:padding="8dp" />
+
+    <!-- Thông báo không có dữ liệu -->
     <TextView
         android:id="@+id/txtEmptyOffline"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Đang tải dữ liệu..."
+        android:text="Không có bài viết nào được lưu"
         android:gravity="center"
         android:textSize="16sp"
-        android:padding="8dp"
-        android:textColor="#777777" />
+        android:textColor="@android:color/darker_gray"
+        android:padding="24dp"
+        android:visibility="gone" />
 
+    <!-- Danh sách bài viết -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewOffline"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="12dp"
+        android:clipToPadding="false" />
+
 </LinearLayout>

@@ -1,18 +1,16 @@
 package com.example.newsapp;
 
+
+import com.google.firebase.database.Exclude;
+
 public class SavedArticle {
     private String title;
     private String link;
-    private String key; // dùng để xoá
 
-    public SavedArticle() {
-        // Firebase cần constructor rỗng
-    }
+    @Exclude
+    private String key; // Không lưu vào Firebase
 
-    public SavedArticle(String title, String link) {
-        this.title = title;
-        this.link = link;
-    }
+    public SavedArticle() {}
 
     public SavedArticle(String title, String link, String key) {
         this.title = title;
@@ -28,6 +26,7 @@ public class SavedArticle {
         return link;
     }
 
+    @Exclude
     public String getKey() {
         return key;
     }
@@ -36,4 +35,3 @@ public class SavedArticle {
         this.key = key;
     }
 }
-

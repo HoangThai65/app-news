@@ -53,7 +53,8 @@ public class SavedArticleAdapter extends RecyclerView.Adapter<SavedArticleAdapte
         holder.itemView.setOnClickListener(v -> {
             Context context = v.getContext();
             Intent intent = new Intent(context, DetailActivity.class);
-            intent.putExtra("linkTinTuc", article.getLink());
+            intent.putExtra("url", article.getLink()); // ✅ đúng key
+            intent.putExtra("titleTinTuc", article.getTitle());
             context.startActivity(intent);
         });
 

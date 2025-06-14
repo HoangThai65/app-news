@@ -39,9 +39,20 @@
         <activity android:name=".SplashActivity"
             android:exported="false">
         </activity>
-
+        <activity android:name=".OfflineArticlesActivity"
+            android:exported="false">
+        </activity>
+        <activity android:name=".ReadOfflineArticleActivity"
+            android:exported="false">
+        </activity>
+        <activity android:name=".SavedArticlesActivity"
+            android:exported="false">
+        </activity>
+        <activity android:name=".UpdateProfileActivity"
+            android:exported="false">
+        </activity>
         <activity
-            android:name=".DetailsActivity"
+            android:name=".DetailActivity"
             android:exported="false" />
 
     </application>

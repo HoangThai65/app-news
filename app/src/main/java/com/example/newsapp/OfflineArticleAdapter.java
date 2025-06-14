@@ -2,17 +2,23 @@ package com.example.newsapp;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.firebase.database.FirebaseDatabase;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class OfflineArticleAdapter extends RecyclerView.Adapter<OfflineArticleAdapter.ViewHolder> {
@@ -37,9 +43,19 @@ public class OfflineArticleAdapter extends RecyclerView.Adapter<OfflineArticleAd
         holder.txtTitle.setText(article.getTitle());
 
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, ReadOfflineArticleActivity.class);
-            intent.putExtra("htmlContent", article.getContent());
-            context.startActivity(intent);
+            try {
+                File tempFile = new File(context.getCacheDir(), "temp_article.html");
+                FileOutputStream fos = new FileOutputStream(tempFile);
+                fos.write(article.getHtmlContent().getBytes(StandardCharsets.UTF_8));
+                fos.close();
+
+                Intent intent = new Intent(context, ReadOfflineArticleActivity.class);
+                intent.putExtra("filePath", tempFile.getAbsolutePath());
+                context.startActivity(intent);
+            } catch (IOException e) {
+                Toast.makeText(context, "Lỗi khi chuẩn bị bài viết", Toast.LENGTH_SHORT).show();
+                Log.e("OfflineAdapter", "File error", e);
+            }
         });
 
         holder.btnDelete.setOnClickListener(v -> {

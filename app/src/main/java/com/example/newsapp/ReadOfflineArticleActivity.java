@@ -1,12 +1,19 @@
 package com.example.newsapp;
 
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class ReadOfflineArticleActivity extends AppCompatActivity {
 
@@ -19,19 +26,39 @@ public class ReadOfflineArticleActivity extends AppCompatActivity {
 
         webView = findViewById(R.id.webViewOffline);
 
-        String htmlContent = getIntent().getStringExtra("htmlContent");
+        String filePath = getIntent().getStringExtra("filePath");
 
-        if (htmlContent == null || htmlContent.trim().isEmpty()) {
+        if (filePath == null || filePath.trim().isEmpty()) {
             Toast.makeText(this, "Không có nội dung để hiển thị", Toast.LENGTH_LONG).show();
-            finish(); // Quay lại nếu không có dữ liệu
+            finish();
             return;
         }
 
-        // Thiết lập WebView an toàn và tốt hơn
+        String htmlContent = "";
+
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                htmlContent = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+            }
+        } catch (IOException e) {
+            Toast.makeText(this, "Không thể đọc nội dung", Toast.LENGTH_LONG).show();
+            Log.e("ReadArticle", "Lỗi đọc file", e);
+            finish();
+            return;
+        }
+
+        // Cài đặt WebView
         WebSettings webSettings = webView.getSettings();
-        webSettings.setJavaScriptEnabled(true);  // nếu bạn cần xử lý JS
+        webSettings.setJavaScriptEnabled(true);
         webSettings.setDomStorageEnabled(true);
         webView.setWebViewClient(new WebViewClient());
-        webView.loadDataWithBaseURL(null, htmlContent, "text/html", "UTF-8", null);
+
+        try {
+            webView.loadDataWithBaseURL(null, htmlContent, "text/html", "UTF-8", null);
+        } catch (Exception e) {
+            Toast.makeText(this, "Lỗi hiển thị bài viết", Toast.LENGTH_SHORT).show();
+            Log.e("WebViewError", "Lỗi load bài viết offline", e);
+            finish();
+        }
     }
 }
