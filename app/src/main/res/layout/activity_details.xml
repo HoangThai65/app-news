@@ -12,71 +12,79 @@
         android:id="@+id/webtintuc"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="60dp"
+        android:overScrollMode="ifContentScrolls"
+        android:scrollbars="vertical"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:overScrollMode="ifContentScrolls"
-        android:scrollbars="vertical" />
-
-    <ImageButton
-        android:id="@+id/btnBack"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:layout_marginBottom="120dp"
-        android:backgroundTint="#9C27B0"
-        android:background="@android:color/holo_purple"
-        android:src="@android:drawable/ic_media_previous"
-        android:contentDescription="Back"
-
-        app:layout_constraintBottom_toBottomOf="parent"
-
         app:layout_constraintEnd_toEndOf="parent" />
-    <!-- Nhóm nút bên dưới -->
+
+    <!-- Nút quay lại bên trái -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:contentDescription="Quay lại"
+        android:src="@android:drawable/ic_media_previous"
+        app:backgroundTint="@color/purple_500"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Nút Menu chính bên phải -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:contentDescription="Menu"
+        android:src="@drawable/ic_more_vert"
+        app:backgroundTint="@color/purple_500"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Nhóm nút chức năng hiện phía trên fabMenu, theo chiều ngang trái sang phải -->
     <LinearLayout
         android:id="@+id/bottomButtonLayout"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="8dp"
-        android:background="#FAFAFA"
-        android:elevation="4dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        android:orientation="vertical"
+        android:gravity="end"
+        android:visibility="gone"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="80dp"
         app:layout_constraintEnd_toEndOf="parent"
-        android:gravity="center"
-        android:weightSum="3">
+        app:layout_constraintBottom_toBottomOf="parent">
 
-        <Button
-            android:id="@+id/btnSave"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:text="Lưu"
-            android:drawableTop="@android:drawable/ic_menu_save"
-            android:padding="6dp"
-            android:textAllCaps="false" />
-
-        <Button
-            android:id="@+id/btnDownload"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:text="Tải"
-            android:drawableTop="@android:drawable/stat_sys_download"
-            android:padding="6dp"
-            android:textAllCaps="false" />
-
-        <Button
+        <!-- Nút Share -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/btnShare"
-            android:layout_width="0dp"
-            android:layout_weight="1"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Chia sẻ"
-            android:drawableTop="@android:drawable/ic_menu_share"
-            android:padding="6dp"
-            android:textAllCaps="false" />
+            android:layout_marginStart="8dp"
+            android:contentDescription="Chia sẻ"
+            android:src="@android:drawable/ic_menu_share"
+            app:backgroundTint="@color/purple_500" />
+
+        <!-- Nút Download -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnDownload"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:contentDescription="Tải"
+            android:src="@android:drawable/stat_sys_download"
+            app:backgroundTint="@color/purple_500" />
+
+        <!-- Nút Save -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:contentDescription="Lưu"
+            android:src="@android:drawable/ic_menu_save"
+            app:backgroundTint="@color/purple_500" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

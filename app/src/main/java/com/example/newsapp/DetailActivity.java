@@ -2,14 +2,17 @@ package com.example.newsapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -29,13 +32,25 @@ public class DetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_details);
+        FloatingActionButton fabMenu = findViewById(R.id.fabMenu);
+        LinearLayout bottomButtonLayout = findViewById(R.id.bottomButtonLayout);
 
+        fabMenu.setOnClickListener(v -> {
+            if (bottomButtonLayout.getVisibility() == View.GONE) {
+                bottomButtonLayout.setVisibility(View.VISIBLE);
+            } else {
+                bottomButtonLayout.setVisibility(View.GONE);
+            }
+        });
+        bottomButtonLayout.setAlpha(0f);
+        bottomButtonLayout.setVisibility(View.VISIBLE);
+        bottomButtonLayout.animate().alpha(1f).setDuration(300).start();
         // Ánh xạ View
         webView = findViewById(R.id.webtintuc);
 
-        btnSave = findViewById(R.id.btnSave);
-        btnDownload = findViewById(R.id.btnDownload);
-        btnShare = findViewById(R.id.btnShare);
+        FloatingActionButton btnSave = findViewById(R.id.btnSave);
+        FloatingActionButton btnDownload = findViewById(R.id.btnDownload);
+        FloatingActionButton btnShare = findViewById(R.id.btnShare);
 
         btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(v -> onBackPressed());
