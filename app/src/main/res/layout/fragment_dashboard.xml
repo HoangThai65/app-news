@@ -19,7 +19,7 @@
             card_view:cardCornerRadius="16dp"
             card_view:cardElevation="6dp"
             android:layout_marginBottom="16dp"
-            android:backgroundTint="@color/purple_200">
+            android:backgroundTint="@color/purple_500">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -57,7 +57,7 @@
                         android:id="@+id/textUsername"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="appbao"
+                        android:text="Chào bạn đã đến ứng dụng của chúng tôi "
                         android:textColor="#EDEDED"
                         android:textSize="16sp" />
                 </LinearLayout>
