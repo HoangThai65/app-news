@@ -80,6 +80,22 @@ public class DashboardFragment extends Fragment {
                 }
             }
         });
+        binding.cardSendFeedback.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent emailIntent = new Intent(Intent.ACTION_SEND);
+                emailIntent.setType("message/rfc822"); // Loại MIME cho email
+                emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{"pmk20030309@gmail.com"}); // Đổi thành email nhận phản hồi
+                emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Phản hồi ứng dụng đọc báo");
+                emailIntent.putExtra(Intent.EXTRA_TEXT, "Xin chào, tôi muốn phản hồi về ứng dụng...");
+
+                try {
+                    startActivity(Intent.createChooser(emailIntent, "Chọn ứng dụng email"));
+                } catch (android.content.ActivityNotFoundException ex) {
+                    Toast.makeText(requireContext(), "Không tìm thấy ứng dụng gửi email.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
         binding.cardLogout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -92,6 +108,7 @@ public class DashboardFragment extends Fragment {
                 startActivity(intent);
             }
         });
+
         return root;
     }
 

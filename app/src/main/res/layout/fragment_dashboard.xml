@@ -202,6 +202,7 @@
 
         <!-- Gửi Email phản hồi -->
         <androidx.cardview.widget.CardView
+            android:id="@+id/cardSendFeedback"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             card_view:cardCornerRadius="12dp"
