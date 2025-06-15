@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,7 +21,7 @@ public class DetailActivity extends AppCompatActivity {
     private WebView webView;
     private Button btnSave, btnDownload, btnShare;
     private String link;
-
+    private ImageButton btnBack;
     private FirebaseAuth mAuth;
     private DatabaseReference userRef;
 
@@ -31,10 +32,13 @@ public class DetailActivity extends AppCompatActivity {
 
         // Ánh xạ View
         webView = findViewById(R.id.webtintuc);
+
         btnSave = findViewById(R.id.btnSave);
         btnDownload = findViewById(R.id.btnDownload);
         btnShare = findViewById(R.id.btnShare);
 
+        btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> onBackPressed());
         // Firebase
         mAuth = FirebaseAuth.getInstance();
         if (mAuth.getCurrentUser() == null) {
