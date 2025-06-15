@@ -13,7 +13,10 @@
         android:theme="@style/Theme.NewsApp"
         tools:targetApi="31">
         <activity
-            android:name=".LoginActivity"
+            android:name=".ChangePasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SplashActivity"
             android:exported="true"
             android:label="Đăng nhập">
             <intent-filter>
@@ -22,39 +25,32 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-
         <activity
             android:name=".RegisterActivity"
             android:exported="true"
             android:label="Đăng ký" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name">
-
-        </activity>
-
-        <activity android:name=".SplashActivity"
-            android:exported="false">
-        </activity>
-        <activity android:name=".OfflineArticlesActivity"
-            android:exported="false">
-        </activity>
-        <activity android:name=".ReadOfflineArticleActivity"
-            android:exported="false">
-        </activity>
-        <activity android:name=".SavedArticlesActivity"
-            android:exported="false">
-        </activity>
-        <activity android:name=".UpdateProfileActivity"
-            android:exported="false">
-        </activity>
+            android:label="@string/app_name"></activity>
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"></activity>
+        <activity
+            android:name=".OfflineArticlesActivity"
+            android:exported="false"></activity>
+        <activity
+            android:name=".ReadOfflineArticleActivity"
+            android:exported="false"></activity>
+        <activity
+            android:name=".SavedArticlesActivity"
+            android:exported="false"></activity>
+        <activity
+            android:name=".UpdateProfileActivity"
+            android:exported="false"></activity>
         <activity
             android:name=".DetailActivity"
             android:exported="false" />
-
     </application>
 
 </manifest>

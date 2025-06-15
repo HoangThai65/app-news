@@ -166,8 +166,9 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Dịch bài viết -->
+        <!-- Doi mat khau -->
         <androidx.cardview.widget.CardView
+            android:id="@+id/cardChangePassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             card_view:cardCornerRadius="12dp"
@@ -186,14 +187,14 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_translate"
+                    android:src="@drawable/ic_lock"
                     app:tint="#3F51B5" />
 
                 <TextView
                     android:layout_marginStart="12dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Dịch bài viết"
+                    android:text="Đổi mật khẩu"
                     android:textSize="16sp"
                     android:textColor="#333333" />
             </LinearLayout>

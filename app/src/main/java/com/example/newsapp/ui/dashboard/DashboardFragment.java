@@ -54,12 +54,26 @@ public class DashboardFragment extends Fragment {
                 }
             }
         });
+        //Doc bao offline
         binding.cardOfflineArticles.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 try {
                     // Khởi chạy UpdateProfileActivity bằng tên đầy đủ (tránh lỗi import)
                     Intent intent = new Intent(getContext(), Class.forName("com.example.newsapp.OfflineArticlesActivity"));
+                    startActivity(intent);
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+        // Đổi mật khẩu
+        binding.cardChangePassword.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    // Khởi chạy màn hình đổi mật khẩu
+                    Intent intent = new Intent(getContext(), Class.forName("com.example.newsapp.ChangePasswordActivity"));
                     startActivity(intent);
                 } catch (ClassNotFoundException e) {
                     e.printStackTrace();
