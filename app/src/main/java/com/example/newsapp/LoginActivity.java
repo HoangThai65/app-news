@@ -43,7 +43,6 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin   = findViewById(R.id.btnLogin);
         tvSignUp   = findViewById(R.id.tvSignUp);
 
-
         // Click Đăng nhập
         btnLogin.setOnClickListener(v -> login());
 

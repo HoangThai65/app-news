@@ -22,10 +22,8 @@ import java.net.URL;
 import java.util.ArrayList;
 
 public class HomeFragment extends Fragment implements RssListAdapter.OnItemClickListener {
-
     private RecyclerView recyclerView;
     private RssListAdapter adapter;
-
     // URL mặc định ban đầu
     private String currentRssUrl = "https://vnexpress.net/rss/giai-tri.rss";
 
