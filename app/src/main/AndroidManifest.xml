@@ -13,6 +13,9 @@
         android:theme="@style/Theme.NewsApp"
         tools:targetApi="31">
         <activity
+            android:name=".ForgotPasswordActivity"
+            android:exported="false" />
+        <activity
             android:name=".ChangePasswordActivity"
             android:exported="false" />
         <activity
@@ -32,22 +35,22 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name"></activity>
+            android:label="@string/app_name" />
         <activity
             android:name=".LoginActivity"
-            android:exported="false"></activity>
+            android:exported="false" />
         <activity
             android:name=".OfflineArticlesActivity"
-            android:exported="false"></activity>
+            android:exported="false" />
         <activity
             android:name=".ReadOfflineArticleActivity"
-            android:exported="false"></activity>
+            android:exported="false" />
         <activity
             android:name=".SavedArticlesActivity"
-            android:exported="false"></activity>
+            android:exported="false" />
         <activity
             android:name=".UpdateProfileActivity"
-            android:exported="false"></activity>
+            android:exported="false" />
         <activity
             android:name=".DetailActivity"
             android:exported="false" />
