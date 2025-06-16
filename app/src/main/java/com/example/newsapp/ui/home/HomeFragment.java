@@ -2,6 +2,8 @@ package com.example.newsapp.ui.home;
 
 import android.os.AsyncTask;
 import android.os.Bundle;
+
+import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -19,12 +21,17 @@ import org.xmlpull.v1.XmlPullParserFactory;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
 
 public class HomeFragment extends Fragment implements RssListAdapter.OnItemClickListener {
     private RecyclerView recyclerView;
     private RssListAdapter adapter;
-    // URL mặc định ban đầu
+    private List<RssItem> allItems = new ArrayList<>();
     private String currentRssUrl = "https://vnexpress.net/rss/giai-tri.rss";
 
     private Button btn1, btn2, btn3, btn4, btn5, btn6;
@@ -33,15 +40,13 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_home, container, false);
 
-        // 1. Setup RecyclerView
+        // RecyclerView setup
         recyclerView = root.findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-
-        //  Khởi tạo adapter với danh sách rỗng
         adapter = new RssListAdapter(new ArrayList<>(), this);
         recyclerView.setAdapter(adapter);
 
-        // 2. Ánh xạ các button
+        // Buttons
         btn1 = root.findViewById(R.id.btn_1);
         btn2 = root.findViewById(R.id.btn_2);
         btn3 = root.findViewById(R.id.btn_3);
@@ -49,7 +54,6 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
         btn5 = root.findViewById(R.id.btn_5);
         btn6 = root.findViewById(R.id.btn_6);
 
-        // 3. Gán sự kiện click cho từng button để load RSS tương ứng
         btn1.setOnClickListener(v -> loadFeed("https://vnexpress.net/rss/tin-noi-bat.rss"));
         btn2.setOnClickListener(v -> loadFeed("https://vnexpress.net/rss/suc-khoe.rss"));
         btn3.setOnClickListener(v -> loadFeed("https://vnexpress.net/rss/kinh-doanh.rss"));
@@ -57,7 +61,38 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
         btn5.setOnClickListener(v -> loadFeed("https://vnexpress.net/rss/thoi-su.rss"));
         btn6.setOnClickListener(v -> loadFeed("https://vnexpress.net/rss/phap-luat.rss"));
 
-        // 4. Load dữ liệu ban đầu
+        // SearchView setup
+        SearchView searchView = root.findViewById(R.id.search_view);
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                filter(query);
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                filter(newText);
+                return true;
+            }
+
+            private void filter(String keyword) {
+                List<RssItem> filtered = new ArrayList<>();
+                if (keyword == null || keyword.trim().isEmpty()) {
+                    filtered.addAll(allItems);
+                } else {
+                    String lower = keyword.toLowerCase(Locale.getDefault());
+                    for (RssItem item : allItems) {
+                        if (item.getTitle().toLowerCase(Locale.getDefault()).contains(lower)) {
+                            filtered.add(item);
+                        }
+                    }
+                }
+                adapter.updateItems(filtered);
+            }
+        });
+
+        // Initial load
         loadFeed(currentRssUrl);
 
         return root;
@@ -65,10 +100,7 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
 
     private void loadFeed(String rssUrl) {
         currentRssUrl = rssUrl;
-
-        //  Xoá dữ liệu cũ trước khi tải mới
         adapter.updateItems(new ArrayList<>());
-
         new FetchFeedTask().execute(rssUrl);
     }
 
@@ -92,7 +124,7 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
                 parser.setInput(inputStream, null);
 
                 boolean insideItem = false;
-                String title = null, link = null, imageUrl = null, pubDate = null;
+                String title = null, link = null, imageUrl = null, pubDateRaw = null;
 
                 int eventType = parser.getEventType();
                 while (eventType != XmlPullParser.END_DOCUMENT) {
@@ -106,7 +138,7 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
                             } else if ("link".equalsIgnoreCase(tagName)) {
                                 link = parser.nextText();
                             } else if ("pubDate".equalsIgnoreCase(tagName)) {
-                                pubDate = parser.nextText();
+                                pubDateRaw = parser.nextText();
                             } else if ("description".equalsIgnoreCase(tagName)) {
                                 String desc = parser.nextText();
                                 int imgStart = desc.indexOf("src=\"");
@@ -121,10 +153,22 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
                         }
                     } else if (eventType == XmlPullParser.END_TAG && "item".equalsIgnoreCase(tagName)) {
                         if (title != null && link != null) {
+                            // Format pubDate
+                            String pubDate = pubDateRaw;
+                            try {
+                                SimpleDateFormat rssFormat = new SimpleDateFormat(
+                                        "EEE, dd MMM yyyy HH:mm:ss Z", Locale.ENGLISH);
+                                Date date = rssFormat.parse(pubDateRaw);
+                                SimpleDateFormat displayFormat = new SimpleDateFormat(
+                                        "EEE, dd MMM yyyy", Locale.ENGLISH);
+                                pubDate = displayFormat.format(date);
+                            } catch (ParseException e) {
+                                e.printStackTrace();
+                            }
                             items.add(new RssItem(title, link, imageUrl, pubDate));
                         }
                         insideItem = false;
-                        title = link = imageUrl = pubDate = null;
+                        title = link = imageUrl = pubDateRaw = null;
                     }
                     eventType = parser.next();
                 }
@@ -139,7 +183,9 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
             if (items.isEmpty()) {
                 Toast.makeText(getContext(), "Không tải được dữ liệu", Toast.LENGTH_SHORT).show();
             } else {
-                adapter.updateItems(items);
+                allItems.clear();
+                allItems.addAll(items);
+                adapter.updateItems(new ArrayList<>(allItems));
             }
         }
     }

@@ -4,105 +4,111 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="8dp"
+    tools:context=".ui.home.HomeFragment">
 
-    <LinearLayout
+    <!-- Tiêu đề chính -->
+    <TextView
+        android:id="@+id/tvHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-        <TextView
-            android:text="Báo mới"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            />
+        android:text="Báo mới"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="8dp" />
 
-    </LinearLayout>
-
+    <!-- Thẻ chọn chuyên mục dạng cuộn ngang -->
     <HorizontalScrollView
-        android:layout_margin="6dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
         android:fillViewport="true">
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+
             <Button
                 android:id="@+id/btn_1"
-                android:text="Tin mới"
-                android:textSize="12sp"
-                android:padding="6dp"
-                android:layout_margin="6dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:padding="6dp"
+                android:text="Tin mới"
+                android:textSize="12sp" />
+
             <Button
                 android:id="@+id/btn_2"
-                android:text="Suc Khỏe"
-                android:textSize="12sp"
-                android:padding="6dp"
-                android:layout_margin="6dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:padding="6dp"
+                android:text="Sức Khỏe"
+                android:textSize="12sp" />
+
             <Button
                 android:id="@+id/btn_3"
-                android:text="Kinh doanh"
-                android:textSize="12sp"
-                android:padding="6dp"
-                android:layout_margin="6dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:padding="6dp"
+                android:text="Kinh Doanh"
+                android:textSize="12sp" />
+
             <Button
                 android:id="@+id/btn_4"
-                android:text="Vui ve"
-                android:textSize="12sp"
-                android:padding="6dp"
-                android:layout_margin="6dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:padding="6dp"
+                android:text="Vui Vẻ"
+                android:textSize="12sp" />
+
             <Button
                 android:id="@+id/btn_5"
-                android:text="Thời su"
-                android:textSize="12sp"
-                android:padding="6dp"
-                android:layout_margin="6dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:padding="6dp"
+                android:text="Thời Sự"
+                android:textSize="12sp" />
+
             <Button
                 android:id="@+id/btn_6"
-                android:text="Phap Luat"
-                android:textSize="12sp"
-                android:padding="6dp"
-                android:layout_margin="6dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:padding="6dp"
+                android:text="Pháp Luật"
+                android:textSize="12sp" />
 
         </LinearLayout>
     </HorizontalScrollView>
 
+    <!-- Thanh tìm kiếm -->
     <androidx.cardview.widget.CardView
-        android:layout_margin="14dp"
-        app:cardElevation="8dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        app:cardElevation="4dp"
+        android:layout_marginBottom="8dp">
+
         <androidx.appcompat.widget.SearchView
             android:id="@+id/search_view"
             android:layout_width="match_parent"
-            app:defaultQueryHint="Tìm kiếm..."
-            app:iconifiedByDefault="false"
-            android:layout_height="?attr/actionBarSize">
+            android:layout_height="wrap_content"
+            app:defaultQueryHint="Tìm kiếm tiêu đề..."
+            app:iconifiedByDefault="false" />
 
-        </androidx.appcompat.widget.SearchView>
     </androidx.cardview.widget.CardView>
 
+    <!-- Danh sách bài báo -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="8dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false" />
 
 </LinearLayout>
