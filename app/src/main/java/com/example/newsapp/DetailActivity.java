@@ -2,6 +2,7 @@ package com.example.newsapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -144,7 +145,7 @@ public class DetailActivity extends AppCompatActivity {
             shareIntent.putExtra(Intent.EXTRA_TEXT, link);
             startActivity(Intent.createChooser(shareIntent, "Chia sẻ bài viết qua"));
         });
-
+        // lUU LICH SU DOC TIN TUC
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
@@ -176,9 +177,10 @@ public class DetailActivity extends AppCompatActivity {
                                     );
                                 }
                             })
-                            .addOnFailureListener(e ->
-                                    Toast.makeText(DetailActivity.this, "Lỗi kiểm tra lịch sử: " + e.getMessage(), Toast.LENGTH_SHORT).show()
-                            );
+                            .addOnFailureListener(e -> {
+                                Toast.makeText(DetailActivity.this, "Lỗi kiểm tra lịch sử: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                Log.e("FirebaseError", "Lỗi kiểm tra lịch sử", e);
+                            });
                 }
             }
         });
