@@ -41,7 +41,7 @@
                 android:layout_height="wrap_content"/>
             <Button
                 android:id="@+id/btn_2"
-                android:text="Sưc Khỏe"
+                android:text="Suc Khỏe"
                 android:textSize="12sp"
                 android:padding="6dp"
                 android:layout_margin="6dp"
