@@ -92,7 +92,7 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
                 parser.setInput(inputStream, null);
 
                 boolean insideItem = false;
-                String title = null, link = null, imageUrl = null;
+                String title = null, link = null, imageUrl = null, pubDate = null;
 
                 int eventType = parser.getEventType();
                 while (eventType != XmlPullParser.END_DOCUMENT) {
@@ -105,6 +105,8 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
                                 title = parser.nextText();
                             } else if ("link".equalsIgnoreCase(tagName)) {
                                 link = parser.nextText();
+                            } else if ("pubDate".equalsIgnoreCase(tagName)) {
+                                pubDate = parser.nextText();
                             } else if ("description".equalsIgnoreCase(tagName)) {
                                 String desc = parser.nextText();
                                 int imgStart = desc.indexOf("src=\"");
@@ -119,10 +121,10 @@ public class HomeFragment extends Fragment implements RssListAdapter.OnItemClick
                         }
                     } else if (eventType == XmlPullParser.END_TAG && "item".equalsIgnoreCase(tagName)) {
                         if (title != null && link != null) {
-                            items.add(new RssItem(title, link, imageUrl));
+                            items.add(new RssItem(title, link, imageUrl, pubDate));
                         }
                         insideItem = false;
-                        title = link = imageUrl = null;
+                        title = link = imageUrl = pubDate = null;
                     }
                     eventType = parser.next();
                 }
