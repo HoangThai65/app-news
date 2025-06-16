@@ -1,36 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="15dp"
-    android:layout_margin="8dp"
-    android:background="@android:color/white"
-    android:elevation="4dp"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
+    android:background="@android:color/white"
+    android:elevation="2dp">
 
+    <!-- Tiêu đề bài viết -->
     <TextView
         android:id="@+id/txtOfflineTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Tiêu đề"
-        android:textColor="#000000"
-        android:textSize="18sp"
+        android:text="Tiêu đề bài viết"
+        android:textSize="16sp"
         android:textStyle="bold"
-        android:layout_marginBottom="10dp"/>
+        android:textColor="#333"
+        android:layout_marginBottom="8dp" />
 
-    <LinearLayout
+    <!-- Hàng chứa dòng "Đã tải" và nút Xoá -->
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="end">
+        android:layout_height="wrap_content">
 
+        <!-- Dòng đã tải -->
+        <TextView
+            android:id="@+id/txtDownloadedDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đã tải: ..."
+            android:textSize="14sp"
+            android:textColor="#777"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true" />
+
+        <!-- Nút xoá -->
         <Button
             android:id="@+id/btnOfflineDelete"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Xoá"
             android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
             android:backgroundTint="#FF4C4C"
-            android:textColor="@android:color/white"/>
-    </LinearLayout>
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true" />
+    </RelativeLayout>
 </LinearLayout>
