@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -27,7 +28,7 @@ public class DetailActivity extends AppCompatActivity {
     private ImageButton btnBack;
     private FirebaseAuth mAuth;
     private DatabaseReference userRef;
-
+    private boolean isFirstLoaded = true;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -142,6 +143,45 @@ public class DetailActivity extends AppCompatActivity {
             shareIntent.putExtra(Intent.EXTRA_TEXT, link);
             startActivity(Intent.createChooser(shareIntent, "Chia sẻ bài viết qua"));
         });
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+
+                if (isFirstLoaded) {
+                    isFirstLoaded = false;
+
+                    userRef.child("readHistory").orderByChild("url").equalTo(link)
+                            .get()
+                            .addOnSuccessListener(snapshot -> {
+                                if (snapshot.exists()) {
+                                    // Bài đã tồn tại -> cập nhật thời gian đọc mới nhất
+                                    for (DataSnapshot itemSnap : snapshot.getChildren()) {
+                                        itemSnap.getRef().child("readAt").setValue(System.currentTimeMillis());
+                                    }
+                                } else {
+                                    // Chưa tồn tại -> tạo mục mới
+                                    webView.evaluateJavascript(
+                                            "(function() { return document.title; })();",
+                                            value -> {
+                                                String title = value != null ? value.replaceAll("^\"|\"$", "") : "Bài viết";
+                                                String key = userRef.child("readHistory").push().getKey();
+                                                if (key != null) {
+                                                    ReadHistoryItem historyItem = new ReadHistoryItem(title, link, System.currentTimeMillis(), key);
+                                                    userRef.child("readHistory").child(key).setValue(historyItem);
+                                                }
+                                            }
+                                    );
+                                }
+                            })
+                            .addOnFailureListener(e ->
+                                    Toast.makeText(DetailActivity.this, "Lỗi kiểm tra lịch sử: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+                            );
+                }
+            }
+        });
+
     }
 
     @Override
