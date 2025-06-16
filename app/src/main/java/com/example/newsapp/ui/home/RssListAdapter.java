@@ -16,7 +16,7 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
     public interface OnItemClickListener {
         void onItemClick(RssItem item);
     }
-
+//
     private final List<RssItem> rssItems;
     private final OnItemClickListener listener;
 
