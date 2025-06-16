@@ -51,6 +51,12 @@ public class LoginActivity extends AppCompatActivity {
         tvSignUp.setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class))
         );
+        // click quen mat khau
+        TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
+        tvForgotPassword.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void login() {
